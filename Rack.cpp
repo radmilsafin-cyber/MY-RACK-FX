@@ -48,7 +48,7 @@ static AudioProcessorValueTreeState::ParameterLayout layout()
 static float db(float x) { return Decibels::decibelsToGain(x); }
 static float coef(float ms, float sr) { return std::exp(-1.0f / (0.001f * ms * sr)); }
 
-struct Line
+struct DelayLine
 {
     std::vector<float> b; int w = 0;
     void size(int n) { b.assign((size_t) n, 0.0f); w = 0; }
@@ -70,7 +70,7 @@ struct Rack : AudioProcessor
     std::atomic<float> inLvl { 0 }, outLvl { 0 }, gr { 0 }, compOut { 0 }, limPeak { 0 }, limGr { 0 };
     float sr = 44100, k[N][8] {};
     bool on[N] {};
-    Line line[2][N];
+    DelayLine line[2][N];
     IIRFilter flt[2][5];
     Reverb verb;
     float env = 0, envE = 0, gainE = 1, envL = 1, lp[2][N] {}, ap[2][12] {}, fb[2] {}, phase = 0, rotA = 0, rotB = 0, rotSpeed = 1;
