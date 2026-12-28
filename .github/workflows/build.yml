@@ -1,0 +1,14 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build
+      - run: cmake --build build --config Release --parallel 4
+      - run: cmake -E tar cf plugins.zip --format=zip build/Rack_artefacts/Release build/Fx_artefacts/Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: my-rack-and-fx
+          path: plugins.zip
